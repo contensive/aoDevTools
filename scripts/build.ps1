@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 [CmdletBinding()]
 param(
     [ValidateSet('Debug','Release')]
@@ -14,10 +14,10 @@ Import-Module (Join-Path $PSScriptRoot '..\..\Contensive5\scripts\build-addon-co
 $projectRoot = (Resolve-Path "$PSScriptRoot\..").Path
 
 # Display build info
-$version = Get-ContensiveVersion -DeploymentRoot 'C:\Deployments\aoFilemanager' -RepoPath $projectRoot
+$version = Get-ContensiveVersion -DeploymentRoot 'C:\Deployments\aoDevTools' -RepoPath $projectRoot
 Write-Host ""
 Write-Host "========================================"
-Write-Host "  File Manager Build"
+Write-Host "  Dev Tools Build"
 Write-Host "  Version:       $version"
 Write-Host "  Configuration: $Configuration"
 Write-Host "========================================"
@@ -79,15 +79,16 @@ switch ($DeployType) {
 }
 
 Invoke-ContensiveBuild `
-    -CollectionName    'File Manager' `
-    -CollectionPath    "$projectRoot\collections\File Manager" `
-    -SolutionPath      "$projectRoot\aoFileManager\aoFileManager.sln" `
-    -BinPath           "$projectRoot\aoFileManager\aoFileManager\bin\$Configuration\netstandard2.0" `
+    -CollectionName    'Dev Tools' `
+    -CollectionPath    "$projectRoot\collections\Dev Tools" `
+    -SolutionPath      "$projectRoot\DevTools\DevTools.sln" `
+    -DotnetProjectPath "$projectRoot\DevTools\DevTools\DevTools.csproj" `
+    -BinPath           "$projectRoot\DevTools\DevTools\bin\$Configuration\netstandard2.0" `
     -Configuration     $Configuration `
-    -DeploymentRoot    'C:\Deployments\aoFilemanager' `
+    -DeploymentRoot    'C:\Deployments\aoDevTools' `
     -CleanFolders      @(
-                           "$projectRoot\aoFileManager\aoFileManager\bin"
-                           "$projectRoot\aoFileManager\aoFileManager\obj"
+                           "$projectRoot\DevTools\DevTools\bin"
+                           "$projectRoot\DevTools\DevTools\obj"
                        ) `
     -UiPath            "$projectRoot\ui" `
     -LocalDeployTarget  $LocalDeployTarget `

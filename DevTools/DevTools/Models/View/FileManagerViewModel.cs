@@ -1,7 +1,7 @@
 
 using System.Collections.Generic;
 
-namespace Contensive.Addons.aoFileManager2.Models.View {
+namespace Contensive.Addons.DevTools.Models.View {
     //
     // ====================================================================================================
     /// <summary>

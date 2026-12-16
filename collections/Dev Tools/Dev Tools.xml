@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<Collection name="Dev Tools"
+	guid="{F4639831-ACAA-4B19-A6EF-B6E843A0C36B}"
+	system="No"
+	updatable="No"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://contensive.s3.amazonaws.com/xsd/Collection.xsd"
+	blockNavigatorNode="No">
+	<HelpLink></HelpLink>
+	<Help><![CDATA[Developer tools collection containing File Manager and Manual Query. WARNING: This collection auto-uninstalls 4 hours after installation for security. Reinstall when needed.]]></Help>
+	<ImportCollection name="Content Portal">{1bf746b1-0a57-40d1-a2b7-53a0bcf6941e}</ImportCollection>
+	<!--
+	======================================================================
+	File Manager Addon (Tool)
+	======================================================================
+	-->
+	<Addon name="File Manager" guid="{5032C946-5296-4C46-92E6-66F1F7D1EA53}" Type="Tool">
+		<Copy></Copy>
+		<CopyText></CopyText>
+		<DotNetClass><![CDATA[Contensive.Addons.DevTools.Views.FileManagerClass]]></DotNetClass>
+		<ArgumentList><![CDATA[FileSystem=cdnFiles[cdnFiles|wwwFiles|tempFiles|privateFiles]]]></ArgumentList>
+		<AsAjax>No</AsAjax>
+		<Filter>No</Filter>
+		<Help><![CDATA[File Manager - browse, upload, and delete files in Contensive file systems.]]></Help>
+		<HelpLink></HelpLink>
+		<Icon Link="" width="0" height="0" sprites="0" />
+		<InIframe>No</InIframe>
+		<BlockEditTools>No</BlockEditTools>
+		<FormXML></FormXML>
+		<IsInline>No</IsInline>
+		<Content>No</Content>
+		<Template>No</Template>
+		<Email>No</Email>
+		<Admin>yes</Admin>
+		<Category><![CDATA[Advanced]]></Category>
+		<OnPageEndEvent>No</OnPageEndEvent>
+		<OnPageStartEvent>No</OnPageStartEvent>
+		<OnBodyStart>No</OnBodyStart>
+		<OnBodyEnd>No</OnBodyEnd>
+		<RemoteMethod>No</RemoteMethod>
+		<ProcessRunOnce>No</ProcessRunOnce>
+		<ProcessInterval>0</ProcessInterval>
+	</Addon>
+	<!--
+	======================================================================
+	Manual Query Addon (Tool)
+	======================================================================
+	-->
+	<Addon name="Manual Query" guid="{645F0739-D89F-463D-958B-33E3D8C68D58}" Type="Tool">
+		<Copy></Copy>
+		<CopyText></CopyText>
+		<DotNetClass><![CDATA[Contensive.Addons.DevTools.Views.ManualQueryClass]]></DotNetClass>
+		<AsAjax>No</AsAjax>
+		<Filter>No</Filter>
+		<Help><![CDATA[Manual Query - execute SQL queries against the database and view results. Developer-only access.]]></Help>
+		<HelpLink></HelpLink>
+		<Icon Link="" width="0" height="0" sprites="0" />
+		<InIframe>No</InIframe>
+		<BlockEditTools>No</BlockEditTools>
+		<FormXML></FormXML>
+		<IsInline>No</IsInline>
+		<Content>No</Content>
+		<Template>No</Template>
+		<Email>No</Email>
+		<Admin>yes</Admin>
+		<Category><![CDATA[Advanced]]></Category>
+		<OnPageEndEvent>No</OnPageEndEvent>
+		<OnPageStartEvent>No</OnPageStartEvent>
+		<OnBodyStart>No</OnBodyStart>
+		<OnBodyEnd>No</OnBodyEnd>
+		<RemoteMethod>No</RemoteMethod>
+		<ProcessRunOnce>No</ProcessRunOnce>
+		<ProcessInterval>0</ProcessInterval>
+	</Addon>
+	<!--
+	======================================================================
+	Auto-Uninstall Monitor (Background Process)
+	======================================================================
+	-->
+	<Addon name="Dev Tools - Auto Uninstall Monitor" guid="{CBBB91A8-D20A-411E-8081-9ABD9899DB74}" Type="Add-on">
+		<Copy></Copy>
+		<CopyText></CopyText>
+		<DotNetClass><![CDATA[Contensive.Addons.DevTools.Views.AutoUninstallProcessClass]]></DotNetClass>
+		<AsAjax>No</AsAjax>
+		<Filter>No</Filter>
+		<Help><![CDATA[Background process that monitors the Dev Tools collection age and uninstalls it after 4 hours.]]></Help>
+		<HelpLink></HelpLink>
+		<Icon Link="" width="0" height="0" sprites="0" />
+		<InIframe>No</InIframe>
+		<BlockEditTools>No</BlockEditTools>
+		<FormXML></FormXML>
+		<IsInline>No</IsInline>
+		<Content>No</Content>
+		<Template>No</Template>
+		<Email>No</Email>
+		<Admin>No</Admin>
+		<OnPageEndEvent>No</OnPageEndEvent>
+		<OnPageStartEvent>No</OnPageStartEvent>
+		<OnBodyStart>No</OnBodyStart>
+		<OnBodyEnd>No</OnBodyEnd>
+		<RemoteMethod>No</RemoteMethod>
+		<ProcessRunOnce>No</ProcessRunOnce>
+		<ProcessInterval>15</ProcessInterval>
+	</Addon>
+	<!--
+	======================================================================
+	Layout Resources
+	======================================================================
+	-->
+	<Resource name="layoutFiles.zip" type="content" path="layoutFiles" />
+</Collection>

@@ -2,9 +2,9 @@
 using System;
 using System.Collections.Generic;
 using Contensive.BaseClasses;
-using Contensive.Addons.aoFileManager2.Models.View;
+using Contensive.Addons.DevTools.Models.View;
 
-namespace Contensive.Addons.aoFileManager2.Controllers {
+namespace Contensive.Addons.DevTools.Controllers {
     //
     // ====================================================================================================
     /// <summary>
@@ -122,7 +122,7 @@ namespace Contensive.Addons.aoFileManager2.Controllers {
             foreach (var folder in subFolders) {
                 string folderUiPath = currentPath == "\\"
                     ? $"\\{folder.Name}\\"
-                    : $"{currentPath.TrimEnd('\\')}{"\\"}{folder.Name}\\";
+                    : $"{currentPath.TrimEnd('\\')}{"\\"}{ folder.Name}\\";
                 result.Add(new TreeItemViewModel {
                     folderName = folder.Name,
                     folderUrl = $"{queryBase}&CurrentPath={folderUiPath}"
@@ -168,10 +168,9 @@ namespace Contensive.Addons.aoFileManager2.Controllers {
             string fsPath = ToFileSystemPath(currentPath);
             var folders = GetSubFolders(fs, fsPath);
             foreach (var folder in folders) {
-                string folderUiPath = $"{currentPath.TrimEnd('\\')}{(currentPath == "\\" ? "" : "\\")}{folder.Name}\\";
-                if (currentPath == "\\") {
-                    folderUiPath = $"\\{folder.Name}\\";
-                }
+                string folderUiPath = currentPath == "\\"
+                    ? $"\\{folder.Name}\\"
+                    : $"{currentPath.TrimEnd('\\')}\\{folder.Name}\\";
                 result.Add(new FolderViewModel {
                     rowClass = (rowIndex % 2 == 0) ? "fm-row-odd" : "fm-row-even",
                     folderName = folder.Name,

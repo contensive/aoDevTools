@@ -9,7 +9,8 @@
       "Bash(dotnet build:*)",
       "WebFetch(domain:api.github.com)",
       "WebFetch(domain:gist.github.com)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(python -c:*)"
     ],
     "deny": [],
     "ask": []

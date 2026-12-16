@@ -1,10 +1,10 @@
 
 using System;
-using Contensive.Addons.aoFileManager2.Controllers;
-using Contensive.Addons.aoFileManager2.Models.View;
+using Contensive.Addons.DevTools.Controllers;
+using Contensive.Addons.DevTools.Models.View;
 using Contensive.BaseClasses;
 
-namespace Contensive.Addons.aoFileManager2.Views {
+namespace Contensive.Addons.DevTools.Views {
     //
     // ====================================================================================================
     /// <summary>
@@ -21,11 +21,6 @@ namespace Contensive.Addons.aoFileManager2.Views {
                 // -- admin-only access
                 if (!cp.User.IsAdmin) {
                     return "<p>Access denied. Administrator login required.</p>";
-                }
-                //
-                // -- validate portal environment, redirect if not in a portal
-                if (!cp.AdminUI.EndpointContainsPortal()) {
-                    return cp.AdminUI.RedirectToPortalFeature(Constants.guidContentPortal, Constants.guidPortalFeature, "");
                 }
                 //
                 // -- read inputs
@@ -97,7 +92,7 @@ namespace Contensive.Addons.aoFileManager2.Views {
                 };
                 //
                 // -- render the mustache body content
-                string layoutHtml = Contensive.Addon.FileManager.Properties.Resources.FileManagerLayout;
+                string layoutHtml = Contensive.Addons.DevTools.Properties.Resources.FileManagerLayout;
                 string bodyHtml = cp.Mustache.Render(layoutHtml, viewModel);
                 //
                 // -- add script to set enctype for file upload support

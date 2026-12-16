@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-@echo Build File Manager
+@echo Build Dev Tools
 
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0build.ps1"
 
