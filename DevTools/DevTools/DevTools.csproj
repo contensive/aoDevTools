@@ -10,7 +10,7 @@
     <Deterministic>false</Deterministic>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Contensive.CPBaseClass" Version="26.8.21.23137" />
+    <PackageReference Include="Contensive.CPBaseClass" Version="26.12.16.19280" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">

@@ -10,7 +10,8 @@
       "WebFetch(domain:api.github.com)",
       "WebFetch(domain:gist.github.com)",
       "Bash(grep:*)",
-      "Bash(python -c:*)"
+      "Bash(python -c:*)",
+      "Bash(dotnet list:*)"
     ],
     "deny": [],
     "ask": []
